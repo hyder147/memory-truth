@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memory Truth — Your second brain with proof</title>
+<style>
+body{margin:0;font-family:system-ui,sans-serif;background:#0f1115;color:#e8eaf2}
+.wrap{max-width:820px;margin:0 auto;padding:64px 20px;text-align:center}
+h1{font-size:52px;line-height:1.05;margin:0 0 16px}
+.sub{color:#9aa3b8;font-size:20px;line-height:1.5}
+.card{background:#171a22;border:1px solid #262b3a;border-radius:18px;padding:24px;margin:28px 0;text-align:left}
+input,select{width:100%;box-sizing:border-box;background:#0f1115;color:#fff;border:1px solid #333a4f;border-radius:10px;padding:13px;margin:8px 0}
+button{background:#7c6cff;color:#fff;border:0;border-radius:10px;padding:13px 22px;font-weight:800;cursor:pointer;width:100%}
+.price{display:flex;gap:16px;flex-wrap:wrap}.price div{flex:1;min-width:200px}
+small{color:#9aa3b8}
+</style></head><body><div class="wrap">
+<h1>Never forget.<br>Never guess.</h1>
+<p class="sub">Memory Truth saves your voice, text, and photos — then answers
+with proof from your own memory. If it is not in your memory, it says so.
+It never invents.</p>
+<div class="card">
+<b>Try it in your head:</b>
+<p>You save: “Ahmed owes me 5000, return Friday.”</p>
+<p>Later you ask: “Who owes me money?”</p>
+<p><b>Answer:</b> Ahmed owes you 5000, return Friday.<br>
+<small>Source: your voice note · date shown · confidence high</small></p>
+</div>
+<div class="price">
+<div class="card"><h3>Pro</h3><h2>$6.99/mo</h2><small>Personal memory, voice capture, morning brief</small></div>
+<div class="card"><h3>Family</h3><h2>$12.99/mo</h2><small>Up to 5 people, shared memories, elder check-in</small></div>
+<div class="card"><h3>Founder</h3><h2>$49 once</h2><small>Lifetime Pro for first 50 founders</small></div>
+</div>
+<div class="card">
+<h3>Join the waitlist</h3>
+<input id="email" type="email" placeholder="you@email.com">
+<select id="plan"><option>Pro</option><option>Family</option><option>Founder lifetime</option></select>
+<button onclick="join()">Join waitlist</button>
+<p id="msg"></p>
+</div>
+<small>Privacy first: your memory is yours. No ads. Export anytime.</small>
+</div>
+<script>
+async function join(){
+  const email=document.getElementById('email').value;
+  const plan=document.getElementById('plan').value;
+  const r=await fetch('http://localhost:8081/api/waitlist',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,plan})});
+  const d=await r.json();
+  document.getElementById('msg').textContent='You are in. Position #'+d.position;
+}
+</script></body></html>
