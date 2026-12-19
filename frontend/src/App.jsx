@@ -8,6 +8,17 @@ export default function App() {
   const [memories, setMemories] = useState([])
   const [brief, setBrief] = useState(null)
   const [commitment, setCommitment] = useState('')
+  const [listening, setListening] = useState(false)
+  function voiceCapture() {
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition
+    if (!SR) { alert('Voice not supported in this browser. Use Chrome.'); return }
+    const rec = new SR()
+    rec.lang = 'en-US'; rec.interimResults = false
+    rec.onstart = () => setListening(true)
+    rec.onend = () => setListening(false)
+    rec.onresult = e => setText(e.results[0][0].transcript)
+    rec.start()
+  }
   async function load() {
     const r = await fetch(API + '/memories'); setMemories(await r.json())
     const b = await fetch(API + '/brief'); setBrief(await b.json())
@@ -37,6 +48,7 @@ export default function App() {
         <button onClick={addCommitment}>Add commitment</button></section>
       <section><h2>Save a memory</h2>
         <textarea value={text} onChange={e=>setText(e.target.value)} placeholder="Ahmed owes me 5000, return Friday..." />
+        <button onClick={voiceCapture}>{listening ? 'Listening...' : '🎙 Speak'}</button>{' '}
         <button onClick={save}>Save memory</button></section>
       <section><h2>Ask your memory</h2>
         <input value={question} onChange={e=>setQuestion(e.target.value)} placeholder="Who owes me money?" />
