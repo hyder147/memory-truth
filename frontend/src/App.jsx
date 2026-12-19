@@ -6,7 +6,17 @@ export default function App() {
   const [question, setQuestion] = useState('')
   const [answer, setAnswer] = useState(null)
   const [memories, setMemories] = useState([])
-  async function load() { const r = await fetch(API + '/memories'); setMemories(await r.json()) }
+  const [brief, setBrief] = useState(null)
+  const [commitment, setCommitment] = useState('')
+  async function load() {
+    const r = await fetch(API + '/memories'); setMemories(await r.json())
+    const b = await fetch(API + '/brief'); setBrief(await b.json())
+  }
+  async function addCommitment() {
+    if (!commitment.trim()) return
+    await fetch(API + '/commitments', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({title:commitment, dueAt:null}) })
+    setCommitment(''); load()
+  }
   useEffect(() => { load() }, [])
   async function save() {
     if (!text.trim()) return
@@ -20,6 +30,11 @@ export default function App() {
   return (
     <div className="app">
       <h1>Memory Truth</h1><p className="sub">Your second brain with proof.</p>
+      {brief && <section><h2>Morning brief</h2><p>{brief.summary}</p>
+        {brief.openCommitments?.map((c,i)=><div key={i} className="memory">• {c.title}</div>)}</section>}
+      <section><h2>Add commitment</h2>
+        <input value={commitment} onChange={e=>setCommitment(e.target.value)} placeholder="Ali sends notes tomorrow" />
+        <button onClick={addCommitment}>Add commitment</button></section>
       <section><h2>Save a memory</h2>
         <textarea value={text} onChange={e=>setText(e.target.value)} placeholder="Ahmed owes me 5000, return Friday..." />
         <button onClick={save}>Save memory</button></section>
